@@ -67,7 +67,7 @@ header::before {
 .navbar {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0.35rem 1.2rem;
+  padding: 0.5rem 1.2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -96,20 +96,25 @@ header::before {
 }
 
 .logo-mark img {
-  width: 64px;
-  height: 64px;
+  width: 66px;
+  height: 66px;
   object-fit: contain;
   display: block;
+  flex-shrink: 0;
 }
 
 .logo-brand-text {
   font-size: 0.85rem;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.42;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #e6dfd0;
   text-align: left;
+}
+
+.logo-initial {
+  color: var(--accent);
 }
 
 .nav-links {
@@ -1280,7 +1285,7 @@ footer .footer-counter img {
   }
 
   .navbar {
-    padding: 0.34rem 0.8rem;
+    padding: 0.45rem 0.8rem;
     gap: 0.45rem;
   }
 
@@ -1289,15 +1294,15 @@ footer .footer-counter img {
   }
 
   .logo-mark img {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
   }
 
   .logo-brand-text {
     font-size: 0.76rem;
-    line-height: 1.26;
-    letter-spacing: 0.02em;
+    line-height: 1.28;
+    letter-spacing: 0.03em;
   }
 
   .a11y-toggle {
@@ -1359,31 +1364,51 @@ footer .footer-counter img {
     height: 22px;
   }
 
+  .news-slide {
+    gap: 0.2rem;
+  }
+
   .news-tag {
-    font-size: 0.58rem;
+    font-size: 0.54rem;
     letter-spacing: 0.015em;
     gap: 0.25rem;
-    padding: 0.12rem 0.45rem;
+    padding: 0.1rem 0.42rem;
   }
 
   .news-tag-icon {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
   }
 
   .news-title {
-    font-size: 1.08rem;
+    font-size: 0.92rem;
+    line-height: 1.28;
   }
 
   .news-desc,
   .news-link {
-    font-size: 0.96rem;
+    font-size: 0.82rem;
+    line-height: 1.38;
   }
 
   .news-arrow {
-    width: 28px;
-    height: 28px;
-    font-size: 1.15rem;
+    width: 26px;
+    height: 26px;
+    font-size: 1.1rem;
+  }
+
+  .news-dots {
+    bottom: 0.6rem;
+    gap: 0.38rem;
+  }
+
+  .news-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .news-dot.active {
+    width: 17px;
   }
 
   section {
@@ -1449,7 +1474,7 @@ footer .footer-counter img {
 
   .news-carousel {
     margin: 0 0.65rem 1.5rem;
-    padding: 0.85rem 2.1rem 1.85rem;
+    padding: 0.8rem 2.1rem 1.65rem;
   }
 
   .news-arrow-prev {
