@@ -22,7 +22,7 @@
     if (sizePct === 100) {
       document.documentElement.style.fontSize = '';
     } else {
-      const basePct = mobileMq && mobileMq.matches ? 82 : 100;
+      const basePct = mobileMq && mobileMq.matches ? 88 : 100;
       document.documentElement.style.fontSize = `${(basePct * sizePct) / 100}%`;
     }
     document.documentElement.classList.toggle('high-contrast', Boolean(highContrast));
