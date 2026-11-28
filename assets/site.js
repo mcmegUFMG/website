@@ -6,6 +6,139 @@
 
   const nav = document.querySelector('.nav-links');
   const toggle = document.querySelector('.menu-toggle');
+  const navbar = document.querySelector('.navbar');
+
+  const STORAGE_SIZE_KEY = 'mcmeg_a11y_size';
+  const STORAGE_CONTRAST_KEY = 'mcmeg_a11y_contrast';
+  const SIZE_OPTIONS = [
+    { label: 'A-', value: 90 },
+    { label: '100%', value: 100 },
+    { label: 'A+', value: 112 },
+    { label: 'A++', value: 125 },
+  ];
+
+  const applyA11ySettings = (sizePct, highContrast) => {
+    document.documentElement.style.fontSize = sizePct === 100 ? '' : `${sizePct}%`;
+    document.documentElement.classList.toggle('high-contrast', Boolean(highContrast));
+  };
+
+  let savedSize = Number(localStorage.getItem(STORAGE_SIZE_KEY)) || 100;
+  if (!SIZE_OPTIONS.some((o) => o.value === savedSize)) savedSize = 100;
+  let savedContrast = localStorage.getItem(STORAGE_CONTRAST_KEY) === 'true';
+  applyA11ySettings(savedSize, savedContrast);
+
+  let a11yToggle = null;
+  let a11yPanel = null;
+  const closeA11y = () => {
+    if (a11yPanel && a11yToggle) {
+      a11yPanel.classList.remove('open');
+      a11yToggle.setAttribute('aria-expanded', 'false');
+    }
+  };
+
+  if (navbar && toggle && !navbar.querySelector('.a11y-toggle')) {
+    a11yToggle = document.createElement('button');
+    a11yToggle.className = 'a11y-toggle';
+    a11yToggle.type = 'button';
+    a11yToggle.setAttribute('aria-label', 'Accessibility options');
+    a11yToggle.setAttribute('aria-expanded', 'false');
+    a11yToggle.title = 'Accessibility';
+    a11yToggle.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="2"></circle>
+        <path d="M5 9.5h14"></path>
+        <path d="M12 9.5v5"></path>
+        <path d="M9 20.5l3-6 3 6"></path>
+      </svg>
+    `;
+
+    a11yPanel = document.createElement('div');
+    a11yPanel.className = 'a11y-panel';
+    a11yPanel.setAttribute('role', 'dialog');
+    a11yPanel.setAttribute('aria-label', 'Accessibility settings');
+    a11yPanel.innerHTML = `
+      <div class="a11y-header">
+        <span class="a11y-title">Accessibility</span>
+        <button type="button" class="a11y-reset">Reset</button>
+      </div>
+      <div class="a11y-section">
+        <div class="a11y-row-head">
+          <span class="a11y-label">Text Size</span>
+          <span class="a11y-value">${savedSize}%</span>
+        </div>
+        <div class="a11y-size-group" role="group" aria-label="Text size">
+          ${SIZE_OPTIONS.map(
+            (opt) =>
+              `<button type="button" class="a11y-size-btn${opt.value === savedSize ? ' active' : ''}" data-size="${opt.value}">${opt.label}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="a11y-section">
+        <label class="a11y-check-row">
+          <span class="a11y-check-text">
+            <span class="a11y-label">High Contrast</span>
+            <span class="a11y-sub">Stronger borders and sharper text contrast.</span>
+          </span>
+          <input type="checkbox" class="a11y-checkbox" ${savedContrast ? 'checked' : ''} />
+        </label>
+      </div>
+    `;
+
+    navbar.insertBefore(a11yToggle, toggle);
+    navbar.appendChild(a11yPanel);
+
+    const valueEl = a11yPanel.querySelector('.a11y-value');
+    const sizeBtns = Array.from(a11yPanel.querySelectorAll('.a11y-size-btn'));
+    const contrastCheckbox = a11yPanel.querySelector('.a11y-checkbox');
+    const resetBtn = a11yPanel.querySelector('.a11y-reset');
+
+    const syncUI = () => {
+      if (valueEl) valueEl.textContent = `${savedSize}%`;
+      sizeBtns.forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-size')) === savedSize);
+      });
+      if (contrastCheckbox) contrastCheckbox.checked = savedContrast;
+    };
+
+    sizeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        savedSize = Number(btn.getAttribute('data-size')) || 100;
+        localStorage.setItem(STORAGE_SIZE_KEY, String(savedSize));
+        applyA11ySettings(savedSize, savedContrast);
+        syncUI();
+      });
+    });
+
+    if (contrastCheckbox) {
+      contrastCheckbox.addEventListener('change', () => {
+        savedContrast = contrastCheckbox.checked;
+        localStorage.setItem(STORAGE_CONTRAST_KEY, String(savedContrast));
+        applyA11ySettings(savedSize, savedContrast);
+        syncUI();
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        savedSize = 100;
+        savedContrast = false;
+        localStorage.removeItem(STORAGE_SIZE_KEY);
+        localStorage.removeItem(STORAGE_CONTRAST_KEY);
+        applyA11ySettings(savedSize, savedContrast);
+        syncUI();
+      });
+    }
+
+    a11yToggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (nav && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      const isOpen = a11yPanel.classList.toggle('open');
+      a11yToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
 
   if (toggle && !toggle.querySelector('.menu-toggle-label')) {
     const existingBars = Array.from(toggle.querySelectorAll('span'));
@@ -74,6 +207,7 @@
 
     toggle.addEventListener('click', (event) => {
       event.stopPropagation();
+      closeA11y();
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
     });
@@ -88,12 +222,27 @@
       if (nav.classList.contains('open') && !nav.contains(event.target) && !toggle.contains(event.target)) {
         closeMenu();
       }
+      if (
+        a11yPanel &&
+        a11yToggle &&
+        a11yPanel.classList.contains('open') &&
+        !a11yPanel.contains(event.target) &&
+        !a11yToggle.contains(event.target)
+      ) {
+        closeA11y();
+      }
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('open')) {
-        closeMenu();
-        toggle.focus();
+      if (event.key === 'Escape') {
+        if (nav.classList.contains('open')) {
+          closeMenu();
+          toggle.focus();
+        }
+        if (a11yPanel && a11yToggle && a11yPanel.classList.contains('open')) {
+          closeA11y();
+          a11yToggle.focus();
+        }
       }
     });
   }
