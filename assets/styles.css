@@ -108,7 +108,7 @@ header::before {
   line-height: 1.6;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #e6dfd0;
   text-align: left;
 }
 
