@@ -16,9 +16,15 @@
     { label: 'A+', value: 112 },
     { label: 'A++', value: 125 },
   ];
+  const mobileMq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
 
   const applyA11ySettings = (sizePct, highContrast) => {
-    document.documentElement.style.fontSize = sizePct === 100 ? '' : `${sizePct}%`;
+    if (sizePct === 100) {
+      document.documentElement.style.fontSize = '';
+    } else {
+      const basePct = mobileMq && mobileMq.matches ? 82 : 100;
+      document.documentElement.style.fontSize = `${(basePct * sizePct) / 100}%`;
+    }
     document.documentElement.classList.toggle('high-contrast', Boolean(highContrast));
   };
 
@@ -26,6 +32,15 @@
   if (!SIZE_OPTIONS.some((o) => o.value === savedSize)) savedSize = 100;
   let savedContrast = localStorage.getItem(STORAGE_CONTRAST_KEY) === 'true';
   applyA11ySettings(savedSize, savedContrast);
+
+  if (mobileMq) {
+    const onViewportChange = () => applyA11ySettings(savedSize, savedContrast);
+    if (mobileMq.addEventListener) {
+      mobileMq.addEventListener('change', onViewportChange);
+    } else if (mobileMq.addListener) {
+      mobileMq.addListener(onViewportChange);
+    }
+  }
 
   let a11yToggle = null;
   let a11yPanel = null;
