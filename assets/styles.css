@@ -559,7 +559,8 @@ header::before {
 
 .hero h2 {
   color: var(--text2);
-  font-size: 2.5rem;
+  font-size: 2.15rem;
+  line-height: 1.25;
   margin: 0 0 1rem;
 }
 
