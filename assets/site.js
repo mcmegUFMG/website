@@ -267,7 +267,7 @@
     if (!url) return;
 
     card.addEventListener('click', (event) => {
-      if (event.target.tagName === 'A') return;
+      if (event.target.closest('a')) return;
       window.open(url, '_blank', 'noopener');
     });
 

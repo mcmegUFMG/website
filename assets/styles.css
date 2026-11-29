@@ -1175,7 +1175,61 @@ section:nth-of-type(odd) {
   margin-top: auto;
   padding-top: 0.45rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.75rem;
+}
+
+.book-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.book-action-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.book-action-sep {
+  color: var(--border);
+  font-size: 1rem;
+  user-select: none;
+}
+
+.book-card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+
+.book-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.book-card-content p {
+  margin-top: 0;
+}
+
+.book-cover {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.book-cover img {
+  width: 118px;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid rgba(242, 214, 94, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  object-fit: cover;
 }
 
 .contact-icon-btn {
@@ -1183,7 +1237,8 @@ section:nth-of-type(odd) {
   height: 40px;
 }
 
-.contact-icon-btn img {
+.contact-icon-btn img,
+.contact-icon-btn svg {
   width: 22px;
   height: 22px;
 }
@@ -1623,9 +1678,18 @@ footer .footer-counter img {
     height: 36px;
   }
 
-  .contact-icon-btn img {
+  .contact-icon-btn img,
+  .contact-icon-btn svg {
     width: 20px;
     height: 20px;
+  }
+
+  .book-card {
+    gap: 1rem;
+  }
+
+  .book-cover img {
+    width: 88px;
   }
 
   .contact-cnpq-btn {
@@ -1703,5 +1767,11 @@ footer .footer-counter img {
 
   .news-arrow-next {
     right: 0.4rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .book-action-sep {
+    display: none;
   }
 }
