@@ -975,6 +975,7 @@ section:nth-of-type(odd) {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  scroll-margin-top: 95px;
 }
 
 .student-avatar {
