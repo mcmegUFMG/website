@@ -1617,6 +1617,27 @@ footer .footer-counter img {
     height: 17px;
   }
 
+  .contact-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contact-icon-btn img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contact-cnpq-btn {
+    width: auto;
+    height: 36px;
+    padding: 0 0.78rem;
+  }
+
+  .contact-cnpq-btn img {
+    width: auto;
+    height: 19px;
+  }
+
   .contact-featured-card {
     flex-direction: column;
     align-items: stretch;
