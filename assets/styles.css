@@ -1094,6 +1094,117 @@ section:nth-of-type(odd) {
   border-color: var(--accent);
 }
 
+.contact-featured-card {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background: linear-gradient(145deg, rgba(36, 31, 22, 0.88) 0%, rgba(17, 15, 12, 0.92) 100%);
+  border-color: rgba(242, 214, 94, 0.45);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.contact-featured-main {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.contact-featured-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(242, 214, 94, 0.1);
+  border: 1px solid rgba(242, 214, 94, 0.35);
+  flex-shrink: 0;
+}
+
+.contact-featured-icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+.contact-featured-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.contact-featured-body h4 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.contact-featured-body p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.contact-featured-action {
+  flex-shrink: 0;
+}
+
+.contact-featured-action .btn-primary {
+  padding: 0.55rem 1.25rem;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.contact-channel-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-channel-card p {
+  margin-top: 0;
+}
+
+.contact-channel-action {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  display: flex;
+  align-items: center;
+}
+
+.contact-icon-btn {
+  width: 40px;
+  height: 40px;
+}
+
+.contact-icon-btn img {
+  width: 22px;
+  height: 22px;
+}
+
+.contact-cnpq-btn {
+  width: auto;
+  height: 40px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  background: rgba(245, 241, 230, 0.92);
+}
+
+.contact-cnpq-btn:hover,
+.contact-cnpq-btn:focus-visible {
+  background: #ffffff;
+}
+
+.contact-cnpq-btn img {
+  width: auto;
+  height: 21px;
+}
+
 footer {
   position: relative;
   text-align: center;
@@ -1504,6 +1615,36 @@ footer .footer-counter img {
   .profile-icon-btn svg {
     width: 17px;
     height: 17px;
+  }
+
+  .contact-featured-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .contact-featured-main {
+    align-items: flex-start;
+    gap: 0.85rem;
+    flex: 1 1 auto;
+  }
+
+  .contact-featured-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+  }
+
+  .contact-featured-icon img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-featured-action .btn-primary {
+    width: 100%;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
   }
 
   footer {
