@@ -272,9 +272,13 @@ header::before {
   padding: 0.15rem 0.45rem;
   border-radius: 4px;
   background: var(--accent);
-  color: #fff;
+  color: #000;
   margin-right: 0.5rem;
   vertical-align: middle;
+}
+
+.lang-badge[style*="background"] {
+  color: #fff;
 }
 
 .project-meta-box {
@@ -1066,10 +1070,43 @@ section:nth-of-type(odd) {
   margin-top: 0.4rem;
 }
 
+.guest-speakers-list {
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.guest-speakers-list li + li {
+  margin-top: 0.22rem;
+}
+
 .grid {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+}
+
+@media (min-width: 900px) {
+  .grid.course-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.95rem;
+  }
+
+  .grid.course-grid .card {
+    padding: 1.15rem 1rem;
+  }
+
+  .grid.course-grid .card p,
+  .grid.course-grid .contact-list {
+    font-size: 0.9rem;
+    line-height: 1.48;
+  }
+
+  .grid.course-grid .guest-speakers-list {
+    font-size: 0.82rem;
+    line-height: 1.38;
+    padding-left: 1rem;
+  }
 }
 
 .card {
