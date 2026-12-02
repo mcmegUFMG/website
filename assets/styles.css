@@ -1132,13 +1132,19 @@ section:nth-of-type(odd) {
   border-color: var(--accent);
 }
 
-.contact-featured-card {
+.contact-featured-grid {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-featured-card {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  align-items: flex-start;
+  gap: 1.1rem;
   background: linear-gradient(145deg, rgba(36, 31, 22, 0.88) 0%, rgba(17, 15, 12, 0.92) 100%);
   border-color: rgba(242, 214, 94, 0.45);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
@@ -1146,9 +1152,9 @@ section:nth-of-type(odd) {
 
 .contact-featured-main {
   display: flex;
-  align-items: center;
-  gap: 1.15rem;
-  flex: 1 1 320px;
+  align-items: flex-start;
+  gap: 1.05rem;
+  width: 100%;
   min-width: 0;
 }
 
@@ -1164,10 +1170,20 @@ section:nth-of-type(odd) {
   flex-shrink: 0;
 }
 
+.contact-featured-icon-svg {
+  color: var(--accent);
+}
+
 .contact-featured-icon img {
   width: 30px;
   height: 30px;
   object-fit: contain;
+  display: block;
+}
+
+.contact-featured-icon svg {
+  width: 26px;
+  height: 26px;
   display: block;
 }
 
@@ -1197,6 +1213,19 @@ section:nth-of-type(odd) {
   padding: 0.55rem 1.25rem;
   font-size: 0.92rem;
   text-decoration: none;
+}
+
+.contact-coming-soon {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(242, 214, 94, 0.4);
+  background: rgba(242, 214, 94, 0.06);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: default;
 }
 
 .contact-channel-card {
@@ -1740,8 +1769,12 @@ footer .footer-counter img {
     height: 19px;
   }
 
+  .contact-featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
   .contact-featured-card {
-    flex-direction: column;
     align-items: stretch;
     gap: 0.9rem;
   }
@@ -1749,7 +1782,6 @@ footer .footer-counter img {
   .contact-featured-main {
     align-items: flex-start;
     gap: 0.85rem;
-    flex: 1 1 auto;
   }
 
   .contact-featured-icon {
@@ -1763,7 +1795,13 @@ footer .footer-counter img {
     height: 24px;
   }
 
-  .contact-featured-action .btn-primary {
+  .contact-featured-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .contact-featured-action .btn-primary,
+  .contact-coming-soon {
     width: 100%;
     justify-content: center;
     padding: 0.5rem 1rem;
