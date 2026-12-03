@@ -387,4 +387,607 @@
 
     startAutoPlay();
   });
+
+  // Encrypted Student Board (bottom-right footer trigger + modal)
+  const footer = document.querySelector('footer');
+  if (footer && !footer.querySelector('.footer-board-wrap')) {
+    const BOARD_SESSION_KEY = 'mcmeg_student_board_session_v1';
+    const LOCK_CLOSED_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </svg>
+    `;
+    const LOCK_OPEN_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+        <path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path>
+      </svg>
+    `;
+    const EYE_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    `;
+
+    const boardWrap = document.createElement('div');
+    boardWrap.className = 'footer-board-wrap';
+
+    const boardBtn = document.createElement('button');
+    boardBtn.type = 'button';
+    boardBtn.className = 'footer-board-btn';
+    boardBtn.setAttribute('aria-haspopup', 'dialog');
+    boardBtn.setAttribute('aria-label', 'Open Student Board (members only)');
+    boardBtn.innerHTML = `${LOCK_CLOSED_SVG}<span>Student Board</span>`;
+
+    boardWrap.appendChild(boardBtn);
+    footer.appendChild(boardWrap);
+
+    let boardDataCache = null;
+    let activeTabIndex = 0;
+    let activeLang = null;
+    let backdrop = null;
+    let bundlePromise = null;
+
+    const getBundleFingerprint = (bundle) => {
+      if (!bundle || typeof bundle.ct !== 'string') return '';
+      return bundle.ct.slice(0, 24);
+    };
+
+    const readSessionCache = (bundle) => {
+      try {
+        const raw = sessionStorage.getItem(BOARD_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.data) return null;
+        if (bundle && parsed.fp && parsed.fp !== getBundleFingerprint(bundle)) {
+          sessionStorage.removeItem(BOARD_SESSION_KEY);
+          return null;
+        }
+        return parsed.data;
+      } catch {
+        return null;
+      }
+    };
+
+    const writeSessionCache = (bundle, data) => {
+      try {
+        sessionStorage.setItem(
+          BOARD_SESSION_KEY,
+          JSON.stringify({ fp: getBundleFingerprint(bundle), data })
+        );
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+    };
+
+    const clearSessionCache = () => {
+      boardDataCache = null;
+      try {
+        sessionStorage.removeItem(BOARD_SESSION_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      updateTriggerState();
+    };
+
+    const updateTriggerState = () => {
+      const unlocked = Boolean(boardDataCache || readSessionCache(window.MCMEG_STUDENT_BOARD));
+      boardBtn.classList.toggle('is-unlocked', unlocked);
+      boardBtn.innerHTML = `${unlocked ? LOCK_OPEN_SVG : LOCK_CLOSED_SVG}<span>Student Board</span>`;
+    };
+
+    const loadBoardBundle = () => {
+      if (window.MCMEG_STUDENT_BOARD) {
+        return Promise.resolve(window.MCMEG_STUDENT_BOARD);
+      }
+      if (bundlePromise) return bundlePromise;
+
+      bundlePromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'assets/student-board-data.js';
+        script.async = true;
+        script.onload = () => {
+          if (window.MCMEG_STUDENT_BOARD) {
+            resolve(window.MCMEG_STUDENT_BOARD);
+          } else {
+            reject(new Error('Encrypted board payload missing.'));
+          }
+        };
+        script.onerror = () => {
+          bundlePromise = null;
+          reject(new Error('Could not load encrypted board data.'));
+        };
+        document.head.appendChild(script);
+      });
+      return bundlePromise;
+    };
+
+    const base64ToBytes = (b64) => {
+      const bin = window.atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    };
+
+    const decryptStudentBoard = async (bundle, password) => {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('CRYPTO_UNAVAILABLE');
+      }
+      const enc = new TextEncoder();
+      const keyMaterial = await window.crypto.subtle.importKey(
+        'raw',
+        enc.encode(password),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      const aesKey = await window.crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: base64ToBytes(bundle.salt),
+          iterations: Number(bundle.iter) || 310000,
+          hash: 'SHA-256',
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+      const plainBuffer = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: base64ToBytes(bundle.iv) },
+        aesKey,
+        base64ToBytes(bundle.ct)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuffer));
+    };
+
+    const appendFormattedText = (container, text) => {
+      const source = String(text || '');
+      const tokenRegex = /(\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|`([^`]+)`)/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = tokenRegex.exec(source)) !== null) {
+        if (match.index > lastIndex) {
+          container.appendChild(document.createTextNode(source.slice(lastIndex, match.index)));
+        }
+
+        if (match[2] && match[3]) {
+          const href = match[3].trim();
+          const isSafeUrl =
+            href.startsWith('https://') || href.startsWith('http://') || href.startsWith('mailto:');
+          if (isSafeUrl) {
+            const anchor = document.createElement('a');
+            anchor.href = href;
+            anchor.textContent = match[2];
+            if (!href.startsWith('mailto:')) {
+              anchor.target = '_blank';
+              anchor.rel = 'noopener noreferrer';
+            }
+            container.appendChild(anchor);
+          } else {
+            container.appendChild(document.createTextNode(match[2]));
+          }
+        } else if (match[4]) {
+          const strong = document.createElement('strong');
+          strong.textContent = match[4];
+          container.appendChild(strong);
+        } else if (match[5]) {
+          const code = document.createElement('code');
+          code.textContent = match[5];
+          container.appendChild(code);
+        }
+
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      if (lastIndex < source.length) {
+        container.appendChild(document.createTextNode(source.slice(lastIndex)));
+      }
+    };
+
+    const ensureModal = () => {
+      if (backdrop) return backdrop;
+
+      backdrop = document.createElement('div');
+      backdrop.className = 'board-modal-backdrop';
+      backdrop.setAttribute('role', 'presentation');
+
+      const dialog = document.createElement('div');
+      dialog.className = 'board-modal';
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.setAttribute('aria-labelledby', 'board-modal-title');
+
+      const header = document.createElement('div');
+      header.className = 'board-modal-header';
+
+      const headerText = document.createElement('div');
+      const titleEl = document.createElement('h3');
+      titleEl.id = 'board-modal-title';
+      titleEl.className = 'board-modal-title';
+      const subtitleEl = document.createElement('p');
+      subtitleEl.className = 'board-modal-subtitle';
+      headerText.appendChild(titleEl);
+      headerText.appendChild(subtitleEl);
+
+      const headerActions = document.createElement('div');
+      headerActions.className = 'board-modal-header-actions';
+
+      const langSwitch = document.createElement('div');
+      langSwitch.className = 'board-lang-switch';
+      langSwitch.setAttribute('role', 'group');
+      langSwitch.setAttribute('aria-label', 'Language selector');
+      langSwitch.style.display = 'none';
+
+      const closeTopBtn = document.createElement('button');
+      closeTopBtn.type = 'button';
+      closeTopBtn.className = 'board-modal-close';
+      closeTopBtn.setAttribute('aria-label', 'Close modal');
+      closeTopBtn.textContent = '×';
+
+      headerActions.appendChild(langSwitch);
+      headerActions.appendChild(closeTopBtn);
+
+      header.appendChild(headerText);
+      header.appendChild(headerActions);
+
+      const tabsEl = document.createElement('div');
+      tabsEl.className = 'board-tabs';
+      tabsEl.setAttribute('role', 'tablist');
+
+      const bodyEl = document.createElement('div');
+      bodyEl.className = 'board-modal-body';
+
+      const footerEl = document.createElement('div');
+      footerEl.className = 'board-modal-footer';
+
+      const lockBtn = document.createElement('button');
+      lockBtn.type = 'button';
+      lockBtn.className = 'board-footer-action';
+      lockBtn.textContent = 'Bloquear';
+
+      const footerRight = document.createElement('div');
+      footerRight.className = 'board-modal-footer-right';
+      const closeBottomBtn = document.createElement('button');
+      closeBottomBtn.type = 'button';
+      closeBottomBtn.className = 'board-footer-action board-footer-close';
+      closeBottomBtn.textContent = 'Close';
+      footerRight.appendChild(closeBottomBtn);
+
+      footerEl.appendChild(lockBtn);
+      footerEl.appendChild(footerRight);
+
+      dialog.appendChild(header);
+      dialog.appendChild(tabsEl);
+      dialog.appendChild(bodyEl);
+      dialog.appendChild(footerEl);
+      backdrop.appendChild(dialog);
+      document.body.appendChild(backdrop);
+
+      closeTopBtn.addEventListener('click', closeModal);
+      closeBottomBtn.addEventListener('click', closeModal);
+      lockBtn.addEventListener('click', () => {
+        clearSessionCache();
+        renderLockedView();
+      });
+
+      backdrop.addEventListener('click', (event) => {
+        if (event.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && backdrop.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      return backdrop;
+    };
+
+    const closeModal = () => {
+      if (!backdrop) return;
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+      boardBtn.focus();
+    };
+
+    const renderTabPanel = (data, tabIndex) => {
+      const bodyEl = backdrop.querySelector('.board-modal-body');
+      const tabs = Array.isArray(data.tabs) ? data.tabs : [];
+      const tab = tabs[tabIndex] || tabs[0];
+      bodyEl.innerHTML = '';
+
+      if (!tab) return;
+
+      const panel = document.createElement('div');
+      panel.setAttribute('role', 'tabpanel');
+
+      const sections = Array.isArray(tab.sections) ? tab.sections : [];
+      sections.forEach((sec, idx) => {
+        const card = document.createElement('article');
+        card.className = 'board-section-card';
+
+        const head = document.createElement('div');
+        head.className = 'board-section-head';
+
+        const badge = document.createElement('span');
+        badge.className = 'board-section-badge';
+        badge.textContent = sec.number || String(idx + 1);
+
+        const secTitle = document.createElement('h4');
+        secTitle.className = 'board-section-title';
+        secTitle.textContent = sec.title || '';
+
+        head.appendChild(badge);
+        head.appendChild(secTitle);
+        card.appendChild(head);
+
+        if (Array.isArray(sec.paragraphs)) {
+          sec.paragraphs.forEach((pText) => {
+            const p = document.createElement('p');
+            appendFormattedText(p, pText);
+            card.appendChild(p);
+          });
+        }
+
+        if (Array.isArray(sec.bullets) && sec.bullets.length > 0) {
+          const ul = document.createElement('ul');
+          ul.className = 'board-bullets';
+          sec.bullets.forEach((item) => {
+            const li = document.createElement('li');
+            if (item && typeof item === 'object') {
+              if (item.lead) {
+                const lead = document.createElement('span');
+                lead.className = 'board-bullet-lead';
+                lead.textContent = `${item.lead} `;
+                li.appendChild(lead);
+              }
+              appendFormattedText(li, item.text || '');
+            } else {
+              appendFormattedText(li, String(item || ''));
+            }
+            ul.appendChild(li);
+          });
+          card.appendChild(ul);
+        }
+
+        if (sec.note) {
+          const note = document.createElement('div');
+          note.className = 'board-note';
+          appendFormattedText(note, sec.note);
+          card.appendChild(note);
+        }
+
+        panel.appendChild(card);
+      });
+
+      bodyEl.appendChild(panel);
+    };
+
+    const resolveLocalizedView = (data) => {
+      if (data && data.languages && typeof data.languages === 'object') {
+        const keys = Object.keys(data.languages);
+        if (keys.length > 0) {
+          if (!activeLang || !data.languages[activeLang]) {
+            activeLang =
+              (data.defaultLang && data.languages[data.defaultLang] ? data.defaultLang : keys[0]);
+          }
+          return {
+            lang: activeLang,
+            langKeys: keys,
+            view: data.languages[activeLang],
+          };
+        }
+      }
+      return { lang: null, langKeys: [], view: data };
+    };
+
+    const renderUnlockedView = (data) => {
+      const titleEl = backdrop.querySelector('.board-modal-title');
+      const subtitleEl = backdrop.querySelector('.board-modal-subtitle');
+      const langSwitch = backdrop.querySelector('.board-lang-switch');
+      const tabsEl = backdrop.querySelector('.board-tabs');
+      const lockBtn = backdrop.querySelector('.board-modal-footer .board-footer-action:first-child');
+      const closeBottomBtn = backdrop.querySelector('.board-footer-close');
+
+      const { lang, langKeys, view } = resolveLocalizedView(data);
+      const isEn = lang === 'en';
+
+      titleEl.textContent = view.title || 'Student Board';
+      subtitleEl.textContent = view.subtitle || '';
+      lockBtn.textContent = isEn ? 'Lock' : 'Bloquear';
+      closeBottomBtn.textContent = isEn ? 'Close' : 'Fechar';
+      lockBtn.style.display = '';
+
+      langSwitch.innerHTML = '';
+      if (langKeys.length > 1) {
+        langSwitch.style.display = 'inline-flex';
+        langKeys.forEach((code) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'board-lang-btn';
+          btn.setAttribute('aria-pressed', String(code === lang));
+          btn.textContent = code.toUpperCase();
+          btn.addEventListener('click', () => {
+            if (activeLang === code) return;
+            activeLang = code;
+            renderUnlockedView(data);
+          });
+          langSwitch.appendChild(btn);
+        });
+      } else {
+        langSwitch.style.display = 'none';
+      }
+
+      const tabs = Array.isArray(view.tabs) ? view.tabs : [];
+      if (activeTabIndex >= tabs.length) activeTabIndex = 0;
+
+      tabsEl.innerHTML = '';
+      if (tabs.length > 0) {
+        tabsEl.style.display = 'flex';
+        tabs.forEach((tab, idx) => {
+          const tabBtn = document.createElement('button');
+          tabBtn.type = 'button';
+          tabBtn.className = 'board-tab';
+          tabBtn.setAttribute('role', 'tab');
+          tabBtn.setAttribute('aria-selected', String(idx === activeTabIndex));
+          tabBtn.textContent = tab.label || `Tab ${idx + 1}`;
+          tabBtn.addEventListener('click', () => {
+            activeTabIndex = idx;
+            tabsEl.querySelectorAll('.board-tab').forEach((btn, bIdx) => {
+              btn.setAttribute('aria-selected', String(bIdx === activeTabIndex));
+            });
+            renderTabPanel(view, activeTabIndex);
+          });
+          tabsEl.appendChild(tabBtn);
+        });
+      } else {
+        tabsEl.style.display = 'none';
+      }
+
+      renderTabPanel(view, activeTabIndex);
+      updateTriggerState();
+    };
+
+    const renderLockedView = () => {
+      const titleEl = backdrop.querySelector('.board-modal-title');
+      const subtitleEl = backdrop.querySelector('.board-modal-subtitle');
+      const langSwitch = backdrop.querySelector('.board-lang-switch');
+      const tabsEl = backdrop.querySelector('.board-tabs');
+      const bodyEl = backdrop.querySelector('.board-modal-body');
+      const lockBtn = backdrop.querySelector('.board-modal-footer .board-footer-action:first-child');
+      const closeBottomBtn = backdrop.querySelector('.board-footer-close');
+
+      titleEl.textContent = 'Student Board';
+      subtitleEl.textContent = 'MCMEG Members · Newcomers & Veterans';
+      langSwitch.style.display = 'none';
+      langSwitch.innerHTML = '';
+      tabsEl.style.display = 'none';
+      tabsEl.innerHTML = '';
+      lockBtn.style.display = 'none';
+      closeBottomBtn.textContent = 'Close';
+
+      bodyEl.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'board-lock-box';
+
+      const desc = document.createElement('p');
+      desc.className = 'board-lock-desc';
+      desc.textContent =
+        'Área interna destinada aos alunos novos e veteranos do MCMEG. Digite a palavra-chave do grupo para descriptografar o mural.';
+
+      const form = document.createElement('form');
+      form.className = 'board-lock-form';
+
+      const inputWrap = document.createElement('div');
+      inputWrap.className = 'board-input-wrap';
+
+      const input = document.createElement('input');
+      input.type = 'password';
+      input.className = 'board-lock-input';
+      input.placeholder = 'Palavra-chave...';
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', 'Palavra-chave do mural');
+
+      const eyeBtn = document.createElement('button');
+      eyeBtn.type = 'button';
+      eyeBtn.className = 'board-eye-btn';
+      eyeBtn.setAttribute('aria-label', 'Mostrar ou ocultar palavra-chave');
+      eyeBtn.innerHTML = EYE_SVG;
+      eyeBtn.addEventListener('click', () => {
+        input.type = input.type === 'password' ? 'text' : 'password';
+        input.focus();
+      });
+
+      inputWrap.appendChild(input);
+      inputWrap.appendChild(eyeBtn);
+
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'btn btn-primary board-unlock-btn';
+      submitBtn.textContent = 'Desbloquear';
+
+      form.appendChild(inputWrap);
+      form.appendChild(submitBtn);
+
+      const errEl = document.createElement('p');
+      errEl.className = 'board-lock-error';
+      errEl.setAttribute('role', 'alert');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const keyword = input.value.trim();
+        if (!keyword) {
+          errEl.textContent = 'Digite a palavra-chave para continuar.';
+          input.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Verificando...';
+        errEl.textContent = '';
+
+        try {
+          const bundle = await loadBoardBundle();
+          const decrypted = await decryptStudentBoard(bundle, keyword);
+          boardDataCache = decrypted;
+          writeSessionCache(bundle, decrypted);
+          renderUnlockedView(decrypted);
+        } catch (err) {
+          if (err && err.message === 'CRYPTO_UNAVAILABLE') {
+            errEl.textContent =
+              'Seu navegador precisa de HTTPS ou localhost (Web Crypto API) para descriptografar.';
+          } else {
+            errEl.textContent = 'Palavra-chave incorreta ou conteúdo inválido. Tente novamente.';
+          }
+          input.select();
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Desbloquear';
+        }
+      });
+
+      box.appendChild(desc);
+      box.appendChild(form);
+      box.appendChild(errEl);
+      bodyEl.appendChild(box);
+
+      window.setTimeout(() => input.focus(), 30);
+    };
+
+    const openModal = async () => {
+      ensureModal();
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      if (boardDataCache) {
+        renderUnlockedView(boardDataCache);
+        return;
+      }
+
+      try {
+        const bundle = await loadBoardBundle();
+        const cached = readSessionCache(bundle);
+        if (cached) {
+          boardDataCache = cached;
+          renderUnlockedView(cached);
+          return;
+        }
+      } catch {
+        // Proceed to locked view; error will surface if user tries unlocking without bundle
+      }
+
+      renderLockedView();
+    };
+
+    boardBtn.addEventListener('click', openModal);
+    updateTriggerState();
+  }
 })();

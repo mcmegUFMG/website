@@ -1,0 +1,181 @@
+{
+  "defaultLang": "pt",
+  "languages": {
+    "pt": {
+      "title": "Mural dos Alunos — MCMEG",
+      "subtitle": "Orientações internas para calouros e veteranos · PCTN/UFMG",
+      "tabs": [
+        {
+          "id": "general",
+          "label": "Geral & Infraestrutura",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Salas, Wi-Fi e Computadores",
+              "paragraphs": [
+                "Informações práticas de acesso e rotina dos laboratórios do grupo."
+              ],
+              "bullets": [
+                {
+                  "lead": "Wi-Fi (exemplo):",
+                  "text": "rede `NomeDaRede` · senha `<definir-no-board-content.json>`."
+                },
+                {
+                  "lead": "Salas do grupo:",
+                  "text": "Sala dos alunos (`2311`), Lab. de Radiobiologia (`xxxx`), Lab. de Simulações Computacionais (`xxxxx`)."
+                },
+                {
+                  "lead": "Ao sair:",
+                  "text": "desligue os computadores **e os monitores** ao terminar de usar para evitar danos em quedas de energia."
+                }
+              ]
+            },
+            {
+              "number": "2",
+              "title": "Patrimônio dos Laboratórios",
+              "paragraphs": [
+                "Os alunos alocados em cada sala são responsáveis por acompanhar os materiais patrimoniados e registrar movimentações na planilha compartilhada na nuvem."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "newcomers",
+          "label": "Calouros & Ferramentas",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Primeiros Passos & Servidor Silico",
+              "bullets": [
+                {
+                  "lead": "Cadastro IC (calouros):",
+                  "text": "[nuclear.ufmg.br/cadastro](https://www.nuclear.ufmg.br/cadastro/)"
+                },
+                {
+                  "lead": "Uso do servidor Silico:",
+                  "text": "verifique via bot no Telegram antes de iniciar simulações pesadas."
+                },
+                {
+                  "lead": "Uso de IA:",
+                  "text": "aproveite ferramentas de IA para otimizar tarefas manuais, mas **sempre faça dupla checagem**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "advising",
+          "label": "Orientações & Prazos",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Reuniões, Seminários e Prazos",
+              "bullets": [
+                {
+                  "lead": "Reuniões:",
+                  "text": "procure a orientação para tirar dúvidas e debater resultados."
+                },
+                {
+                  "lead": "Seminários e congressos:",
+                  "text": "apresente o andamento do projeto com antecedência — não há revisão próxima ao deadline."
+                },
+                {
+                  "lead": "Responsabilidade:",
+                  "text": "acompanhe suas datas e metas; você é o(a) responsável por cumpri-las."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Student Board — MCMEG",
+      "subtitle": "Internal guidelines for newcomers and veterans · PCTN/UFMG",
+      "tabs": [
+        {
+          "id": "general",
+          "label": "General & Infrastructure",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Rooms, Wi-Fi & Computers",
+              "paragraphs": [
+                "Practical access details and daily lab routine for group members."
+              ],
+              "bullets": [
+                {
+                  "lead": "Wi-Fi (example):",
+                  "text": "network `NetworkName` · password `<set-in-board-content.json>`."
+                },
+                {
+                  "lead": "Group rooms:",
+                  "text": "Student room (`2311`), Radiobiology Lab (`xxxx`), Computational Simulations Lab (`xxxxx`)."
+                },
+                {
+                  "lead": "When leaving:",
+                  "text": "shut down computers **and turn off monitors** when finished to prevent power-outage damage."
+                }
+              ]
+            },
+            {
+              "number": "2",
+              "title": "Lab Inventory & Asset Control",
+              "paragraphs": [
+                "Students assigned to each lab are responsible for tracking inventoried equipment and logging transfers in the shared cloud spreadsheet."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "newcomers",
+          "label": "Newcomers & Tools",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Getting Started & Silico Server",
+              "bullets": [
+                {
+                  "lead": "Undergraduate Research (IC) registration:",
+                  "text": "[nuclear.ufmg.br/cadastro](https://www.nuclear.ufmg.br/cadastro/)"
+                },
+                {
+                  "lead": "Silico server usage:",
+                  "text": "check current load via the Telegram bot before starting heavy runs."
+                },
+                {
+                  "lead": "AI tools:",
+                  "text": "use AI to speed up manual tasks, but **always double-check** every output."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "advising",
+          "label": "Advising & Deadlines",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Meetings, Seminars & Deadlines",
+              "bullets": [
+                {
+                  "lead": "Meetings:",
+                  "text": "reach out to schedule a meeting to clarify questions and discuss results."
+                },
+                {
+                  "lead": "Seminars & conferences:",
+                  "text": "present your progress regularly and submit drafts early — no reviews are done close to deadlines."
+                },
+                {
+                  "lead": "Ownership:",
+                  "text": "keep track of dates and milestones; you are responsible for meeting your deadlines."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

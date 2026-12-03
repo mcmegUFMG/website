@@ -1,0 +1,7 @@
+# Local plaintext content for the Student Board (never commit unencrypted content)
+tools/board-content.json
+tools/*.secret.json
+
+# Python cache
+__pycache__/
+*.pyc
