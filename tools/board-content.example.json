@@ -83,6 +83,10 @@
               "title": "Participação, Seminários, Prazos e Canais",
               "bullets": [
                 {
+                  "lead": "Lattes, ORCID e CAPES:",
+                  "text": "mantenha o [Lattes](https://lattes.cnpq.br/) atualizado (indispensável), crie seu [ORCID](https://orcid.org/) e vincule-o ao [CAPES/Sucupira](https://sucupira.capes.gov.br/sucupira/) para pagamentos de APC."
+                },
+                {
                   "lead": "Eventos e dúvidas:",
                   "text": "participe de todos os eventos do grupo, colabore com os colegas, mantenha a coordenação informada e consulte o [site da Profa. Telma](https://tcff01.github.io/telmafonseca.github.io/v1_dimension/index.html)."
                 },
@@ -201,6 +205,10 @@
               "number": "1",
               "title": "Participation, Seminars, Deadlines & Channels",
               "bullets": [
+                {
+                  "lead": "Lattes, ORCID & CAPES:",
+                  "text": "keep your [Lattes CV](https://lattes.cnpq.br/) updated (essential), create an [ORCID](https://orcid.org/), and link it to [CAPES/Sucupira](https://sucupira.capes.gov.br/sucupira/) for APC payments."
+                },
                 {
                   "lead": "Events & inquiries:",
                   "text": "participate in all group events, collaborate with peers, keep the coordinator informed, and check [Prof. Telma's website](https://tcff01.github.io/telmafonseca.github.io/v1_dimension/index.html)."
