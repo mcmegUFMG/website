@@ -26,7 +26,7 @@
                 },
                 {
                   "lead": "Ao sair:",
-                  "text": "desligue os computadores **e os monitores** ao terminar de usar para evitar danos em quedas de energia."
+                  "text": "desligue os computadores comuns **e os monitores** ao terminar de usar (mas **NÃO desligue os servidores** na sala 2295)."
                 }
               ]
             },
@@ -57,7 +57,7 @@
                 },
                 {
                   "lead": "Uso de IA:",
-                  "text": "aproveite ferramentas de IA para otimizar tarefas manuais, mas **sempre faça dupla checagem**."
+                  "text": "aproveite ferramentas de IA para otimizar tarefas manuais, mas **sempre faça dupla checagem** e **declare como foi utilizada** (à orientação e em papers, dissertações e teses)."
                 }
               ]
             }
@@ -72,8 +72,8 @@
               "title": "Participação, Seminários, Prazos e Canais",
               "bullets": [
                 {
-                  "lead": "Eventos e colaboração:",
-                  "text": "participe de todos os eventos do grupo, colabore com os colegas e mantenha a coordenação informada."
+                  "lead": "Eventos e dúvidas:",
+                  "text": "participe de todos os eventos do grupo, colabore com os colegas, mantenha a coordenação informada e consulte o [site da Profa. Telma](https://tcff01.github.io/telmafonseca.github.io/v1_dimension/index.html)."
                 },
                 {
                   "lead": "Seminários e congressos:",
@@ -134,7 +134,7 @@
                 },
                 {
                   "lead": "When leaving:",
-                  "text": "shut down computers **and turn off monitors** when finished to prevent power-outage damage."
+                  "text": "shut down regular workstations **and turn off monitors** when finished (do **NOT** turn off the **servers** in room 2295)."
                 }
               ]
             },
@@ -165,7 +165,7 @@
                 },
                 {
                   "lead": "AI tools:",
-                  "text": "use AI to speed up manual tasks, but **always double-check** every output."
+                  "text": "use AI to speed up manual tasks, but **always double-check** outputs and **declare how AI was used** (to your advisor and in papers, dissertations, and theses)."
                 }
               ]
             }
@@ -180,8 +180,8 @@
               "title": "Participation, Seminars, Deadlines & Channels",
               "bullets": [
                 {
-                  "lead": "Events & teamwork:",
-                  "text": "participate in all group events, collaborate with peers, and keep the coordinator informed."
+                  "lead": "Events & inquiries:",
+                  "text": "participate in all group events, collaborate with peers, keep the coordinator informed, and check [Prof. Telma's website](https://tcff01.github.io/telmafonseca.github.io/v1_dimension/index.html)."
                 },
                 {
                   "lead": "Seminars & conferences:",
