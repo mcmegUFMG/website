@@ -558,13 +558,19 @@
 
         if (match[2] && match[3]) {
           const href = match[3].trim();
+          const isSafeLocalAsset = href.startsWith('assets/') && !href.includes('..');
           const isSafeUrl =
-            href.startsWith('https://') || href.startsWith('http://') || href.startsWith('mailto:');
+            href.startsWith('https://') ||
+            href.startsWith('http://') ||
+            href.startsWith('mailto:') ||
+            isSafeLocalAsset;
           if (isSafeUrl) {
             const anchor = document.createElement('a');
             anchor.href = href;
             anchor.textContent = match[2];
-            if (!href.startsWith('mailto:')) {
+            if (isSafeLocalAsset && /\.(pptx|zip|docx|xlsx)$/i.test(href)) {
+              anchor.setAttribute('download', '');
+            } else if (!href.startsWith('mailto:')) {
               anchor.target = '_blank';
               anchor.rel = 'noopener noreferrer';
             }

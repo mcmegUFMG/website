@@ -17,12 +17,12 @@
               ],
               "bullets": [
                 {
-                  "lead": "Wi-Fi (exemplo):",
-                  "text": "rede `NomeDaRede` · senha `<definir-no-board-content.json>`."
+                  "lead": "Salas do grupo:",
+                  "text": "Sala dos alunos (`2311`), Sala da coordenação (`2295`), Lab. de Radiobiologia (`1193 / 1191`), Lab. de Simulações Computacionais (`1196`)."
                 },
                 {
-                  "lead": "Salas do grupo:",
-                  "text": "Sala dos alunos (`2311`), Lab. de Radiobiologia (`xxxx`), Lab. de Simulações Computacionais (`xxxxx`)."
+                  "lead": "Wi-Fi (exemplo):",
+                  "text": "rede `NomeDaRede` · senha `<definir-no-board-content.json>`."
                 },
                 {
                   "lead": "Ao sair:",
@@ -34,7 +34,7 @@
               "number": "2",
               "title": "Patrimônio dos Laboratórios",
               "paragraphs": [
-                "Os alunos alocados em cada sala são responsáveis por acompanhar os materiais patrimoniados e registrar movimentações na planilha compartilhada na nuvem."
+                "Como há materiais patrimoniados em várias salas além da sala dos alunos, a colaboração de todos na checagem e no registro em planilha no Google Drive (`Material / Equipamento` | `Nº patrimônio` | `Estado de operatividade`) ajuda muito na conferência anual."
               ]
             }
           ]
@@ -45,11 +45,11 @@
           "sections": [
             {
               "number": "1",
-              "title": "Primeiros Passos & Servidor Silico",
+              "title": "Cadastro IC, Silico & IA",
               "bullets": [
                 {
                   "lead": "Cadastro IC (calouros):",
-                  "text": "[nuclear.ufmg.br/cadastro](https://www.nuclear.ufmg.br/cadastro/)"
+                  "text": "preencher [nuclear.ufmg.br/cadastro](https://www.nuclear.ufmg.br/cadastro/) e depois cadastrar a impressão digital na secretaria."
                 },
                 {
                   "lead": "Uso do servidor Silico:",
@@ -69,19 +69,39 @@
           "sections": [
             {
               "number": "1",
-              "title": "Reuniões, Seminários e Prazos",
+              "title": "Participação, Seminários, Prazos e Canais",
               "bullets": [
                 {
-                  "lead": "Reuniões:",
-                  "text": "procure a orientação para tirar dúvidas e debater resultados."
+                  "lead": "Eventos e colaboração:",
+                  "text": "participe de todos os eventos do grupo, colabore com os colegas e mantenha a coordenação informada."
                 },
                 {
                   "lead": "Seminários e congressos:",
                   "text": "apresente o andamento do projeto com antecedência — não há revisão próxima ao deadline."
                 },
                 {
-                  "lead": "Responsabilidade:",
-                  "text": "acompanhe suas datas e metas; você é o(a) responsável por cumpri-las."
+                  "lead": "Canais oficiais:",
+                  "text": "[Google Group](https://groups.google.com/g/MCMEG), [Instagram](https://www.instagram.com/mcmeg_radiation/), [YouTube](https://www.youtube.com/@mcmegufmg) e [Linktree](https://linktr.ee/MCMEG)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "templates",
+          "label": "Templates",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Modelos de Apresentação e Escrita",
+              "bullets": [
+                {
+                  "lead": "Apresentações (.pptx):",
+                  "text": "[Baixar template (.pptx)](assets/templates/MCMEG-Presentation-Template.pptx)"
+                },
+                {
+                  "lead": "Tese & Dissertação (LaTeX):",
+                  "text": "[Baixar template LaTeX (.zip)](assets/templates/UFMG-Template-Tese-Dissertacao-LaTeX.zip)"
                 }
               ]
             }
@@ -105,12 +125,12 @@
               ],
               "bullets": [
                 {
-                  "lead": "Wi-Fi (example):",
-                  "text": "network `NetworkName` · password `<set-in-board-content.json>`."
+                  "lead": "Group rooms:",
+                  "text": "Student room (`2311`), Coordinator office (`2295`), Radiobiology Lab (`1193 / 1191`), Computational Simulations Lab (`1196`)."
                 },
                 {
-                  "lead": "Group rooms:",
-                  "text": "Student room (`2311`), Radiobiology Lab (`xxxx`), Computational Simulations Lab (`xxxxx`)."
+                  "lead": "Wi-Fi (example):",
+                  "text": "network `NetworkName` · password `<set-in-board-content.json>`."
                 },
                 {
                   "lead": "When leaving:",
@@ -122,7 +142,7 @@
               "number": "2",
               "title": "Lab Inventory & Asset Control",
               "paragraphs": [
-                "Students assigned to each lab are responsible for tracking inventoried equipment and logging transfers in the shared cloud spreadsheet."
+                "Because inventoried items are spread across multiple rooms beyond the student room, students' help checking items and logging them in a Google Drive spreadsheet (`Material / Equipment` | `Asset No.` | `Operating Status`) greatly supports the annual audit."
               ]
             }
           ]
@@ -133,11 +153,11 @@
           "sections": [
             {
               "number": "1",
-              "title": "Getting Started & Silico Server",
+              "title": "IC Registration, Silico & AI",
               "bullets": [
                 {
-                  "lead": "Undergraduate Research (IC) registration:",
-                  "text": "[nuclear.ufmg.br/cadastro](https://www.nuclear.ufmg.br/cadastro/)"
+                  "lead": "IC registration:",
+                  "text": "submit [nuclear.ufmg.br/cadastro](https://www.nuclear.ufmg.br/cadastro/) and then register your fingerprint at the department office."
                 },
                 {
                   "lead": "Silico server usage:",
@@ -157,19 +177,39 @@
           "sections": [
             {
               "number": "1",
-              "title": "Meetings, Seminars & Deadlines",
+              "title": "Participation, Seminars, Deadlines & Channels",
               "bullets": [
                 {
-                  "lead": "Meetings:",
-                  "text": "reach out to schedule a meeting to clarify questions and discuss results."
+                  "lead": "Events & teamwork:",
+                  "text": "participate in all group events, collaborate with peers, and keep the coordinator informed."
                 },
                 {
                   "lead": "Seminars & conferences:",
-                  "text": "present your progress regularly and submit drafts early — no reviews are done close to deadlines."
+                  "text": "present progress regularly and submit drafts early — no reviews close to deadlines."
                 },
                 {
-                  "lead": "Ownership:",
-                  "text": "keep track of dates and milestones; you are responsible for meeting your deadlines."
+                  "lead": "Official channels:",
+                  "text": "[Google Group](https://groups.google.com/g/MCMEG), [Instagram](https://www.instagram.com/mcmeg_radiation/), [YouTube](https://www.youtube.com/@mcmegufmg), and [Linktree](https://linktr.ee/MCMEG)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "templates",
+          "label": "Templates",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Presentation & Writing Templates",
+              "bullets": [
+                {
+                  "lead": "Presentations (.pptx):",
+                  "text": "[Download template (.pptx)](assets/templates/MCMEG-Presentation-Template.pptx)"
+                },
+                {
+                  "lead": "Thesis & Dissertation (LaTeX):",
+                  "text": "[Download LaTeX template (.zip)](assets/templates/UFMG-Template-Tese-Dissertacao-LaTeX.zip)"
                 }
               ]
             }
