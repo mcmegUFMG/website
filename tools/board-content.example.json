@@ -36,6 +36,13 @@
               "paragraphs": [
                 "Como há materiais patrimoniados em várias salas além da sala dos alunos, a colaboração de todos na checagem e no registro em planilha no Google Drive (`Material / Equipamento` | `Nº patrimônio` | `Estado de operatividade`) ajuda muito na conferência anual."
               ]
+            },
+            {
+              "number": "3",
+              "title": "Reserva de Salas de Seminário (SISCAS)",
+              "paragraphs": [
+                "Acesse [engrenagens.eng.ufmg.br/siscas](https://engrenagens.eng.ufmg.br/siscas) (*minhaUFMG*), selecione o setor `AUDITÓRIO E SEMINÁRIOS` e escolha **Seminário 1010**, **1012** ou **1014** (Bloco 3 da EE)."
+              ]
             }
           ]
         },
@@ -147,6 +154,13 @@
               "title": "Lab Inventory & Asset Control",
               "paragraphs": [
                 "Because inventoried items are spread across multiple rooms beyond the student room, students' help checking items and logging them in a Google Drive spreadsheet (`Material / Equipment` | `Asset No.` | `Operating Status`) greatly supports the annual audit."
+              ]
+            },
+            {
+              "number": "3",
+              "title": "Seminar Room Booking (SISCAS)",
+              "paragraphs": [
+                "Access [engrenagens.eng.ufmg.br/siscas](https://engrenagens.eng.ufmg.br/siscas) (*minhaUFMG*), select sector `AUDITÓRIO E SEMINÁRIOS`, and choose **Seminário 1010**, **1012**, or **1014** (Building 3, School of Engineering)."
               ]
             }
           ]
