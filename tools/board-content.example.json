@@ -58,6 +58,10 @@
                 {
                   "lead": "Uso de IA:",
                   "text": "aproveite ferramentas de IA para otimizar tarefas manuais, mas **sempre faça dupla checagem** e **declare como foi utilizada** (à orientação e em papers, dissertações e teses)."
+                },
+                {
+                  "lead": "Oportunidades IAEA:",
+                  "text": "[InTouch+ (guia PDF)](https://www.iaea.org/sites/default/files/using-intouch-plus.pdf) para eventos/custeio e [IAEA e-Learning](https://www.elearning.iaea.org/m2/my/courses.php) para cursos gratuitos."
                 }
               ]
             }
@@ -166,6 +170,10 @@
                 {
                   "lead": "AI tools:",
                   "text": "use AI to speed up manual tasks, but **always double-check** outputs and **declare how AI was used** (to your advisor and in papers, dissertations, and theses)."
+                },
+                {
+                  "lead": "IAEA opportunities:",
+                  "text": "[InTouch+ (PDF guide)](https://www.iaea.org/sites/default/files/using-intouch-plus.pdf) for events/funding and [IAEA e-Learning](https://www.elearning.iaea.org/m2/my/courses.php) for free courses."
                 }
               ]
             }
