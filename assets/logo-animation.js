@@ -283,33 +283,61 @@
         ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
         ctx.clearRect(0, 0, W, H);
 
-        // 1. Top and bottom perspective planes sliding into place (0.00s -> 1.00s)
-        const planeP = easeOutCubic(clamp01(t / 1.0));
-        const topOffsetY = -65 * (1 - planeP);
-        const botOffsetY = 65 * (1 - planeP);
-        const planeAlpha = clamp01(t / 0.55);
+        // 1. Top and bottom perspective planes emerge together from the center origin (0.00s -> 1.15s)
+        //    while simultaneously revealing the left body from the center outward.
+        const openDuration = 1.15;
+        const openRaw = clamp01(t / openDuration);
+        const openP = easeOutCubic(openRaw);
+        const planeAlpha = clamp01(t / 0.28);
 
-        // 2. Left body emerging (0.65s -> 1.35s)
-        const leftAlpha = easeInOutSine(clamp01((t - 0.65) / 0.7));
-        const leftLiftY = 14 * (1 - easeOutCubic(clamp01((t - 0.65) / 0.7)));
+        const ORIGIN_Y = 430.75; // midpoint between top grid center (132.5) and bottom grid center (729.0)
+        const TOP_CENTER_Y = 132.5;
+        const BOT_CENTER_Y = 729.0;
+        const GRID_HALF_H = 125.0;
+
+        const planeScaleY = 0.16 + 0.84 * openP;
+        const topCenterY = ORIGIN_Y + (TOP_CENTER_Y - ORIGIN_Y) * openP;
+        const botCenterY = ORIGIN_Y + (BOT_CENTER_Y - ORIGIN_Y) * openP;
+
+        const revealTopY = topCenterY - GRID_HALF_H * planeScaleY;
+        const revealBotY = botCenterY + GRID_HALF_H * planeScaleY;
+
+        // Left body appears alongside the opening planes (0.12s -> 1.15s)
+        const leftAlpha = easeInOutSine(clamp01((t - 0.12) / 0.95));
 
         // Draw planes into gridStageCanvas so bottom die cleanly masks out underlying grid lines
         gridStageCtx.clearRect(0, 0, W, H);
         if (planeAlpha > 0) {
           gridStageCtx.save();
           gridStageCtx.globalAlpha = planeAlpha;
-          gridStageCtx.drawImage(topGridCanvas, 0, topOffsetY);
-          gridStageCtx.drawImage(botGridCanvas, 0, botOffsetY);
+
+          // Top grid expanding from ORIGIN_Y upward to its final position
+          gridStageCtx.save();
+          gridStageCtx.translate(0, topCenterY);
+          gridStageCtx.scale(1, planeScaleY);
+          gridStageCtx.drawImage(topGridCanvas, 0, -TOP_CENTER_Y);
+          gridStageCtx.restore();
+
+          // Bottom grid expanding from ORIGIN_Y downward to its final position
+          gridStageCtx.save();
+          gridStageCtx.translate(0, botCenterY);
+          gridStageCtx.scale(1, planeScaleY);
+          gridStageCtx.drawImage(botGridCanvas, 0, -BOT_CENTER_Y);
+          gridStageCtx.restore();
+
           gridStageCtx.restore();
 
           if (leftAlpha > 0) {
             gridStageCtx.save();
+            gridStageCtx.beginPath();
+            gridStageCtx.rect(0, revealTopY, W, Math.max(0, revealBotY - revealTopY));
+            gridStageCtx.clip();
             gridStageCtx.globalCompositeOperation = 'destination-out';
             gridStageCtx.fillStyle = `rgba(0, 0, 0, ${leftAlpha})`;
             gridStageCtx.beginPath();
             DIE_MASK_POLY.forEach(([px, py], idx) => {
-              if (idx === 0) gridStageCtx.moveTo(px, py + leftLiftY);
-              else gridStageCtx.lineTo(px, py + leftLiftY);
+              if (idx === 0) gridStageCtx.moveTo(px, py);
+              else gridStageCtx.lineTo(px, py);
             });
             gridStageCtx.closePath();
             gridStageCtx.fill();
@@ -319,7 +347,7 @@
           ctx.drawImage(gridStageCanvas, 0, 0);
         }
 
-        // 3. Right body progressive reveal via Monte Carlo interactions (1.10s -> 3.55s)
+        // 2. Right body progressive reveal via Monte Carlo interactions (1.10s -> 3.55s)
         if (!assemblyDone) {
           for (let i = 0; i < events.length; i += 1) {
             const ev = events[i];
@@ -354,16 +382,19 @@
           ctx.drawImage(rightBodyImg, 0, 0);
         }
 
-        // 4. Left body layer
+        // 3. Left body layer revealed inside the opening span between the two planes
         if (leftAlpha > 0) {
           ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, revealTopY, W, Math.max(0, revealBotY - revealTopY));
+          ctx.clip();
           ctx.globalAlpha = leftAlpha;
-          ctx.drawImage(leftBodyImg, 0, leftLiftY);
+          ctx.drawImage(leftBodyImg, 0, 0);
           ctx.restore();
         }
 
-        // 5. Wordmark ("MCMEG" + subtitle) emerging cleanly with the planes
-        const textAlpha = easeInOutSine(clamp01((t - 0.25) / 0.85));
+        // 4. Wordmark ("MCMEG" + subtitle) emerging cleanly as the bottom plane settles
+        const textAlpha = easeInOutSine(clamp01((t - 0.55) / 0.75));
         if (textAlpha > 0) {
           ctx.save();
           ctx.globalAlpha = textAlpha;
