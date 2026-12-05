@@ -589,10 +589,28 @@ html.high-contrast .logo-brand-text {
   justify-content: center;
 }
 
-.hero-logo img {
+.hero-logo img,
+.hero-logo-canvas {
   width: 100%;
   max-width: 320px;
   object-fit: contain;
+}
+
+.hero-logo-canvas {
+  display: block;
+  aspect-ratio: 999 / 1073;
+  height: auto;
+  cursor: pointer;
+}
+
+.hero-logo-canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.hero-logo.is-animated img {
+  display: none;
 }
 
 .floating-banner {
@@ -1624,7 +1642,8 @@ footer .footer-counter img {
     line-height: 1.52;
   }
 
-  .hero-logo img {
+  .hero-logo img,
+  .hero-logo-canvas {
     max-width: 150px;
   }
 
