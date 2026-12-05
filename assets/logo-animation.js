@@ -139,8 +139,9 @@
     loadImage('assets/img/logo-layers/left-body.png'),
     loadImage('assets/img/logo-layers/right-body.png'),
     loadImage('assets/img/logo-layers/wordmark.png'),
+    loadImage('assets/img/logo-layers/dice.png'),
   ])
-    .then(([leftBodyImg, rightBodyImg, wordmarkImg]) => {
+    .then(([leftBodyImg, rightBodyImg, wordmarkImg, diceImg]) => {
       const canvas = document.createElement('canvas');
       canvas.className = 'hero-logo-canvas';
       canvas.setAttribute('role', 'img');
@@ -305,6 +306,11 @@
         // Left body appears alongside the opening planes (0.12s -> 1.15s)
         const leftAlpha = easeInOutSine(clamp01((t - 0.12) / 0.95));
 
+        // Dice appear right as the Monte Carlo particles begin (1.05s -> 1.45s)
+        const diceRaw = clamp01((t - 1.05) / 0.4);
+        const diceAlpha = easeInOutSine(diceRaw);
+        const diceOffsetY = -8 * (1 - easeOutCubic(diceRaw));
+
         // Draw planes into gridStageCanvas so bottom die cleanly masks out underlying grid lines
         gridStageCtx.clearRect(0, 0, W, H);
         if (planeAlpha > 0) {
@@ -327,17 +333,14 @@
 
           gridStageCtx.restore();
 
-          if (leftAlpha > 0) {
+          if (diceAlpha > 0) {
             gridStageCtx.save();
-            gridStageCtx.beginPath();
-            gridStageCtx.rect(0, revealTopY, W, Math.max(0, revealBotY - revealTopY));
-            gridStageCtx.clip();
             gridStageCtx.globalCompositeOperation = 'destination-out';
-            gridStageCtx.fillStyle = `rgba(0, 0, 0, ${leftAlpha})`;
+            gridStageCtx.fillStyle = `rgba(0, 0, 0, ${diceAlpha})`;
             gridStageCtx.beginPath();
             DIE_MASK_POLY.forEach(([px, py], idx) => {
-              if (idx === 0) gridStageCtx.moveTo(px, py);
-              else gridStageCtx.lineTo(px, py);
+              if (idx === 0) gridStageCtx.moveTo(px, py + diceOffsetY);
+              else gridStageCtx.lineTo(px, py + diceOffsetY);
             });
             gridStageCtx.closePath();
             gridStageCtx.fill();
@@ -393,7 +396,15 @@
           ctx.restore();
         }
 
-        // 4. Wordmark ("MCMEG" + subtitle) emerging cleanly as the bottom plane settles
+        // 4. Dice layer appearing as particles begin
+        if (diceAlpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = diceAlpha;
+          ctx.drawImage(diceImg, 0, diceOffsetY);
+          ctx.restore();
+        }
+
+        // 5. Wordmark ("MCMEG" + subtitle) emerging cleanly as the bottom plane settles
         const textAlpha = easeInOutSine(clamp01((t - 0.55) / 0.75));
         if (textAlpha > 0) {
           ctx.save();
