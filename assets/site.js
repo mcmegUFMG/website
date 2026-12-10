@@ -56,6 +56,16 @@
       heroLogoImg.src = effectiveLight ? 'assets/img/logo-light.png' : 'assets/img/logo.png';
     }
 
+    const flagCounterImg = document.querySelector('.footer-counter img');
+    if (flagCounterImg) {
+      const targetSrc = effectiveLight
+        ? 'https://s05.flagcounter.com/count2/jARF/bg_FFFFFF/txt_19253D/border_19253D/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/'
+        : 'https://s05.flagcounter.com/count2/jARF/bg_171410/txt_F5F1E6/border_B9932A/columns_3/maxflags_6/viewers_0/labels_1/pageviews_1/flags_0/percent_0/';
+      if (flagCounterImg.getAttribute('src') !== targetSrc) {
+        flagCounterImg.src = targetSrc;
+      }
+    }
+
     if (themeToggle) {
       themeToggle.setAttribute('aria-pressed', String(isLight));
       themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
@@ -454,6 +464,77 @@
 
     startAutoPlay();
   });
+
+  // Collapsible Visitors Flag Counter pill in footer
+  const footerCounter = document.querySelector('footer .footer-counter');
+  if (footerCounter && !footerCounter.querySelector('.footer-counter-btn')) {
+    const counterLink = footerCounter.querySelector('a');
+    if (counterLink) {
+      const USERS_SVG = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      `;
+
+      const counterBtn = document.createElement('button');
+      counterBtn.type = 'button';
+      counterBtn.className = 'footer-counter-btn';
+      counterBtn.setAttribute('aria-expanded', 'false');
+      counterBtn.setAttribute('aria-label', 'Show or minimize visitor statistics');
+      counterBtn.innerHTML = `${USERS_SVG}<span>Visitors</span>`;
+
+      const popover = document.createElement('div');
+      popover.className = 'footer-counter-popover';
+      popover.setAttribute('role', 'region');
+      popover.setAttribute('aria-label', 'Visitor statistics');
+
+      const popoverHead = document.createElement('div');
+      popoverHead.className = 'footer-counter-popover-head';
+      popoverHead.innerHTML = `
+        <span>Visitors</span>
+        <button type="button" class="footer-counter-min" aria-label="Minimize visitors box" title="Minimize">−</button>
+      `;
+
+      popover.appendChild(popoverHead);
+      popover.appendChild(counterLink);
+      footerCounter.appendChild(popover);
+      footerCounter.appendChild(counterBtn);
+
+      const setOpen = (open) => {
+        footerCounter.classList.toggle('is-open', open);
+        counterBtn.setAttribute('aria-expanded', String(open));
+      };
+
+      counterBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setOpen(!footerCounter.classList.contains('is-open'));
+      });
+
+      const minBtn = popoverHead.querySelector('.footer-counter-min');
+      if (minBtn) {
+        minBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          setOpen(false);
+        });
+      }
+
+      document.addEventListener('click', (event) => {
+        if (footerCounter.classList.contains('is-open') && !footerCounter.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && footerCounter.classList.contains('is-open')) {
+          setOpen(false);
+          counterBtn.focus();
+        }
+      });
+    }
+  }
 
   // Encrypted Student Board (bottom-right footer trigger + modal)
   const footer = document.querySelector('footer');
