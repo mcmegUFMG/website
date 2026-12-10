@@ -10,6 +10,7 @@
 
   const STORAGE_SIZE_KEY = 'mcmeg_a11y_size';
   const STORAGE_CONTRAST_KEY = 'mcmeg_a11y_contrast';
+  const STORAGE_THEME_KEY = 'mcmeg_theme';
   const SIZE_OPTIONS = [
     { label: 'A-', value: 90 },
     { label: '100%', value: 100 },
@@ -17,6 +18,57 @@
     { label: 'A++', value: 125 },
   ];
   const mobileMq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+
+  const SUN_ICON = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path>
+      <path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path>
+      <path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path>
+      <path d="M20 12h2"></path>
+      <path d="m6.34 17.66-1.41 1.41"></path>
+      <path d="m19.07 4.93-1.41 1.41"></path>
+    </svg>
+  `;
+  const MOON_ICON = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+  `;
+
+  let savedTheme = localStorage.getItem(STORAGE_THEME_KEY) === 'light' ? 'light' : 'dark';
+  let themeToggle = null;
+
+  const applyTheme = (theme, highContrast) => {
+    const isLight = theme === 'light';
+    const effectiveLight = isLight && !highContrast;
+    document.documentElement.classList.toggle('light-mode', isLight);
+
+    const headerLogoImg = document.querySelector('.logo-mark img');
+    if (headerLogoImg) {
+      headerLogoImg.src = effectiveLight ? 'assets/img/logo-header-light.png' : 'assets/img/logo-header.png';
+    }
+
+    const heroLogoImg = document.querySelector('.hero-logo img');
+    if (heroLogoImg) {
+      heroLogoImg.src = effectiveLight ? 'assets/img/logo-light.png' : 'assets/img/logo.png';
+    }
+
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      themeToggle.title = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      themeToggle.innerHTML = isLight ? MOON_ICON : SUN_ICON;
+    }
+
+    window.dispatchEvent(
+      new CustomEvent('mcmeg-theme-change', {
+        detail: { theme: effectiveLight ? 'light' : 'dark' },
+      })
+    );
+  };
 
   const applyA11ySettings = (sizePct, highContrast) => {
     if (sizePct === 100) {
@@ -26,6 +78,7 @@
       document.documentElement.style.fontSize = `${(basePct * sizePct) / 100}%`;
     }
     document.documentElement.classList.toggle('high-contrast', Boolean(highContrast));
+    applyTheme(savedTheme, Boolean(highContrast));
   };
 
   let savedSize = Number(localStorage.getItem(STORAGE_SIZE_KEY)) || 100;
@@ -141,6 +194,20 @@
         localStorage.removeItem(STORAGE_CONTRAST_KEY);
         applyA11ySettings(savedSize, savedContrast);
         syncUI();
+      });
+    }
+
+    if (navbar && toggle && !navbar.querySelector('.theme-toggle')) {
+      themeToggle = document.createElement('button');
+      themeToggle.className = 'theme-toggle';
+      themeToggle.type = 'button';
+      navbar.insertBefore(themeToggle, a11yToggle);
+      applyTheme(savedTheme, savedContrast);
+
+      themeToggle.addEventListener('click', () => {
+        savedTheme = savedTheme === 'light' ? 'dark' : 'light';
+        localStorage.setItem(STORAGE_THEME_KEY, savedTheme);
+        applyTheme(savedTheme, savedContrast);
       });
     }
 
