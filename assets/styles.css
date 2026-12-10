@@ -1363,13 +1363,13 @@ section:nth-of-type(odd) {
 footer {
   position: relative;
   text-align: center;
-  padding: 2.75rem 1.5rem;
+  padding: 1.25rem 1.5rem;
   color: var(--muted);
   border-top: 1px solid var(--border);
 }
 
 footer .footer-links {
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
   display: flex;
   gap: 1rem;
   justify-content: center;
@@ -1378,7 +1378,7 @@ footer .footer-links {
 
 footer .footer-counter {
   position: relative;
-  margin-top: 1.25rem;
+  margin-top: 0.85rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1950,7 +1950,7 @@ footer .footer-counter.is-open .footer-counter-popover {
   }
 
   footer {
-    padding: 2rem 1rem;
+    padding: 1.25rem 1rem;
   }
 
   .pub-year-block {
@@ -1994,7 +1994,7 @@ footer .footer-counter.is-open .footer-counter-popover {
 
 /* Student Board footer trigger & encrypted modal */
 footer .footer-board-wrap {
-  margin-top: 1.25rem;
+  margin-top: 0.85rem;
   display: flex;
   justify-content: center;
   align-items: center;
