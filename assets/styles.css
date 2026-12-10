@@ -1364,6 +1364,7 @@ footer {
   position: relative;
   text-align: center;
   padding: 1.25rem 1.5rem;
+  background: var(--panel);
   color: var(--muted);
   border-top: 1px solid var(--border);
 }
@@ -2758,7 +2759,7 @@ html.light-mode:not(.high-contrast) mark[style*="242, 214, 94"] {
 }
 
 html.light-mode:not(.high-contrast) footer {
-  background: #e9eff6;
+  background: #ffffff;
   border-top-color: rgba(25, 37, 61, 0.15);
 }
 
