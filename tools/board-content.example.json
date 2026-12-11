@@ -84,7 +84,7 @@
               "bullets": [
                 {
                   "lead": "Lattes, ORCID, ResearchGate e CAPES:",
-                  "text": "mantenha o [Lattes](https://lattes.cnpq.br/) atualizado (indispensável), crie seu [ORCID](https://orcid.org/), considere criar um perfil no [ResearchGate](https://www.researchgate.net/) (opcional) e siga as [orientações Open Access via CAPES](https://www.gov.br/cdtn/pt-br/ensino/mestrado-e-doutorado/publicacao-open-acess/orientacoes-sobre-publicacao-gratuita-open-access-capes) (verificando se a revista — geralmente híbrida — está no acordo, ou optando por `'Subscription'`)."
+                  "text": "mantenha o [Lattes](https://lattes.cnpq.br/) atualizado (indispensável — consulte o [Manual do Lattes no Notebook](https://notebook.google.com/notebook/edc67a5e-fbab-4e02-b5de-d99ecce54ddd) se precisar de ajuda para cadastrar itens), crie seu [ORCID](https://orcid.org/), considere criar um perfil no [ResearchGate](https://www.researchgate.net/) (opcional) e siga as [orientações Open Access via CAPES](https://www.gov.br/cdtn/pt-br/ensino/mestrado-e-doutorado/publicacao-open-acess/orientacoes-sobre-publicacao-gratuita-open-access-capes) (verificando se a revista — geralmente híbrida — está no acordo, ou optando por `'Subscription'`)."
                 },
                 {
                   "lead": "Eventos e dúvidas:",
@@ -97,6 +97,30 @@
                 {
                   "lead": "Canais oficiais:",
                   "text": "[Google Group](https://groups.google.com/g/MCMEG), [Instagram](https://www.instagram.com/mcmeg_radiation/), [YouTube](https://www.youtube.com/@mcmegufmg) e [Linktree](https://linktr.ee/MCMEG)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "papers",
+          "label": "Artigos & Revisões",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Respostas aos Referees, LaTeX e Comunicação Externa",
+              "bullets": [
+                {
+                  "lead": "Respostas aos referees (.docx):",
+                  "text": "crie um `.docx` no Google Drive (na pasta designada pela orientadora) listando todas as perguntas por revisor (`Reviewer 1`, `Reviewer 2`, etc.) com a proposta de resposta logo abaixo."
+                },
+                {
+                  "lead": "Correção do manuscrito (LaTeX no Silico):",
+                  "text": "preserve o original, comente os trechos, destaque todas as alterações **em vermelho**, não remova dados importantes sem discutir antes e revise as *guidelines* da revista antes de ressubmeter."
+                },
+                {
+                  "lead": "Avaliação e comunicação externa:",
+                  "text": "entregue o `.docx` e o LaTeX para avaliação antes do envio e nunca responda diretamente a *journals*, editores ou colaboradores sem conversar com a orientadora e obter autorização prévia."
                 }
               ]
             }
@@ -211,7 +235,7 @@
               "bullets": [
                 {
                   "lead": "Lattes, ORCID, ResearchGate & CAPES:",
-                  "text": "keep your [Lattes CV](https://lattes.cnpq.br/) updated (essential), create an [ORCID](https://orcid.org/), optionally join [ResearchGate](https://www.researchgate.net/), and follow the [CAPES Open Access publishing guide](https://www.gov.br/cdtn/pt-br/ensino/mestrado-e-doutorado/publicacao-open-acess/orientacoes-sobre-publicacao-gratuita-open-access-capes) (checking whether the journal — usually hybrid — is covered by the agreement, or using `'Subscription'`)."
+                  "text": "keep your [Lattes CV](https://lattes.cnpq.br/) updated (essential — consult the [Lattes Manual Notebook](https://notebook.google.com/notebook/edc67a5e-fbab-4e02-b5de-d99ecce54ddd) if you need help adding entries), create an [ORCID](https://orcid.org/), optionally join [ResearchGate](https://www.researchgate.net/), and follow the [CAPES Open Access publishing guide](https://www.gov.br/cdtn/pt-br/ensino/mestrado-e-doutorado/publicacao-open-acess/orientacoes-sobre-publicacao-gratuita-open-access-capes) (checking whether the journal — usually hybrid — is covered by the agreement, or using `'Subscription'`)."
                 },
                 {
                   "lead": "Events & inquiries:",
@@ -224,6 +248,30 @@
                 {
                   "lead": "Official channels:",
                   "text": "[Google Group](https://groups.google.com/g/MCMEG), [Instagram](https://www.instagram.com/mcmeg_radiation/), [YouTube](https://www.youtube.com/@mcmegufmg), and [Linktree](https://linktr.ee/MCMEG)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "papers",
+          "label": "Papers & Reviews",
+          "sections": [
+            {
+              "number": "1",
+              "title": "Referee Responses, LaTeX & External Communication",
+              "bullets": [
+                {
+                  "lead": "Responses to referees (.docx):",
+                  "text": "create a `.docx` on Google Drive (in the folder designated by your advisor) including every comment in order (`Reviewer 1`, `Reviewer 2`, etc.) with your proposed reply below each item."
+                },
+                {
+                  "lead": "Manuscript revision (LaTeX on Silico):",
+                  "text": "preserve original text, comment passages, highlight all changes **in red**, never remove key details without prior discussion, and verify the journal's guidelines before resubmission."
+                },
+                {
+                  "lead": "Advisor review & external contact:",
+                  "text": "submit both `.docx` and LaTeX for review before sending and never reply directly to journals, editors, or collaborators without discussing with your advisor and obtaining prior authorization."
                 }
               ]
             }
