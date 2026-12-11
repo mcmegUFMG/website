@@ -11,13 +11,50 @@
   font-weight: 600;
   font-size: 0.95rem;
   white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
 }
+
 .platform-cta:hover,
-.platform-cta:focus-visible { background: #f7e07f; color: #1a1608 !important; }
-.platform-cta + .theme-toggle, .platform-cta + .a11y-toggle { margin-left: 0.6rem; }
-.platform-hero { margin-left: 0.6rem; padding: 0.45rem 1.15rem; font-size: 0.88rem; }
-html.light-mode:not(.high-contrast) .platform-cta { background: var(--accent-dark); color: #fff !important; }
+.platform-cta:focus-visible {
+  background: #f7e07f;
+  color: #1a1608 !important;
+}
+
+.platform-cta + .theme-toggle,
+.platform-cta + .a11y-toggle {
+  margin-left: 0.6rem;
+}
+
+.platform-hero {
+  margin-left: 0.6rem;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.88rem;
+}
+
+html.light-mode:not(.high-contrast) .platform-cta {
+  background: var(--accent);
+  color: #ffffff !important;
+}
+
+html.light-mode:not(.high-contrast) .platform-cta:hover,
+html.light-mode:not(.high-contrast) .platform-cta:focus-visible {
+  background: #25375a;
+  color: #ffffff !important;
+}
+
+@media (max-width: 640px) {
+  .platform-cta {
+    display: none;
+  }
+
+  .platform-cta + .theme-toggle,
+  .platform-cta + .a11y-toggle {
+    margin-left: auto;
+  }
+}
+
 @media (max-width: 520px) {
-  .platform-cta { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
-  .platform-hero { margin: 0.6rem 0 0; }
+  .platform-hero {
+    margin: 0.5rem 0 0 0.35rem;
+  }
 }
