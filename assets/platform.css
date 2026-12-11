@@ -1,0 +1,23 @@
+/* MCMEG Platform entry (header button, menu item, home button), using the variables from styles.css. */
+.platform-cta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #1a1608 !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.platform-cta:hover,
+.platform-cta:focus-visible { background: #f7e07f; color: #1a1608 !important; }
+.platform-cta + .theme-toggle, .platform-cta + .a11y-toggle { margin-left: 0.6rem; }
+.platform-hero { margin-left: 0.6rem; padding: 0.45rem 1.15rem; font-size: 0.88rem; }
+html.light-mode:not(.high-contrast) .platform-cta { background: var(--accent-dark); color: #fff !important; }
+@media (max-width: 520px) {
+  .platform-cta { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
+  .platform-hero { margin: 0.6rem 0 0; }
+}
