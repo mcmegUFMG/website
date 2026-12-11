@@ -117,6 +117,10 @@
                 {
                   "lead": "Tese & Dissertação (LaTeX):",
                   "text": "[Baixar template LaTeX (.zip)](assets/templates/UFMG-Template-Tese-Dissertacao-LaTeX.zip)"
+                },
+                {
+                  "lead": "Sites & Aplicações Web (.rar):",
+                  "text": "[Baixar templates e instruções para sites (.rar)](assets/templates/MCMEG-TEMPLATES-SITES.rar)"
                 }
               ]
             }
@@ -240,6 +244,10 @@
                 {
                   "lead": "Thesis & Dissertation (LaTeX):",
                   "text": "[Download LaTeX template (.zip)](assets/templates/UFMG-Template-Tese-Dissertacao-LaTeX.zip)"
+                },
+                {
+                  "lead": "Websites & Web Apps (.rar):",
+                  "text": "[Download website templates & guidelines (.rar)](assets/templates/MCMEG-TEMPLATES-SITES.rar)"
                 }
               ]
             }
