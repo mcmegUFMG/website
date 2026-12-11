@@ -11,6 +11,17 @@
         var p = location.pathname;
         if (p === '/website' || p.indexOf('/website/') === 0) {
           location.replace((p.slice('/website'.length) || '/') + location.search + location.hash);
+          return;
+        }
+        // Tools live in their own repositories. Until this repository is renamed to mcmegufmg.github.io
+        // (which serves them under mcmeg.com directly), send mcmeg.com/<tool>/... to their GitHub Pages address.
+        var tools = ['internal-dosimetry-mcmeg', 'XrayMassEnergyAbsCoef-MCMEG'];
+        for (var i = 0; i < tools.length; i++) {
+          var base = '/' + tools[i];
+          if (p === base || p.indexOf(base + '/') === 0) {
+            location.replace('https://mcmegufmg.github.io' + (p === base ? base + '/' : p) + location.search + location.hash);
+            return;
+          }
         }
       })();
     </script>
